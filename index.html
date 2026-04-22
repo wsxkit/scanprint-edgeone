@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScanPrint EdgeOne Sign Service</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+        background: #f4f7fb;
+        color: #102039;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at top left, rgba(25, 122, 255, 0.16), transparent 34%),
+          linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+      }
+
+      main {
+        width: min(720px, calc(100% - 32px));
+        margin: 64px auto;
+        padding: 32px;
+        border: 1px solid rgba(16, 32, 57, 0.08);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 24px 80px rgba(16, 32, 57, 0.1);
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 5vw, 40px);
+      }
+
+      p {
+        margin: 0 0 16px;
+        line-height: 1.7;
+      }
+
+      code {
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: #eaf2ff;
+      }
+
+      a {
+        color: #0457d9;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      ul {
+        margin: 20px 0 0;
+        padding-left: 18px;
+        line-height: 1.8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ScanPrint 签名服务</h1>
+      <p>这个仓库已经改造成可部署到腾讯云 EO Pages 的 Node Functions 项目。</p>
+      <p>
+        API 入口：
+        <code>POST /sign/tencent/convert/v1</code>
+      </p>
+      <p>
+        文档入口：
+        <a href="/docs">/docs</a>
+        （需要 Basic Auth）
+      </p>
+      <ul>
+        <li>所有 API 请求都需要 <code>Authorization: Bearer &lt;SIGN_API_KEY&gt;</code></li>
+        <li>服务端负责生成 <code>X-Date</code>、<code>X-Source</code>、<code>Authorization</code></li>
+        <li>部署前请先在 EO Pages 项目里配置环境变量</li>
+      </ul>
+    </main>
+  </body>
+</html>
